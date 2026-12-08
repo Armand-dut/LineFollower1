@@ -87,6 +87,3 @@ Voorbeeld-, test- en parcoursdocumenten zijn beschikbaar in [`parcours`](parcour
 - Gebruik uitsluitend een geschikte oplader voor 18650 Li-ion-cellen.
 - Schakel uit en verwijder de voeding wanneer de robot wordt aangepast.
 
-## Bronnen
-
-Dit project is gebaseerd op het template [`zatalian/LineFollower`](https://github.com/zatalian/LineFollower).
