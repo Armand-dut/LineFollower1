@@ -1,8 +1,6 @@
-#include <SoftwareSerial.h>
-
-// Volgorde van SoftwareSerial: Arduino RX (ontvangen), Arduino TX (verzenden).
-// Verbind HC-08 TXD met D10 en D11 via de spanningsdeler met HC-08 RXD.
-SoftwareSerial BTserial(0, 1);
+// De HC-08 gebruikt de hardware-UART van de Nano: RX, TX (D0 en D1).
+// HC-08 TXD -> D0 (RX); HC-08 RXD <- D1 (TX) via spanningsdeler.
+// Gebruik tijdens Bluetooth-tests geen USB-seriële monitor: die deelt deze UART.
 
 const byte led1Pin = 9;  // Led 1: aan/uit
 const byte led2Pin = 6;  // Led 2: helderheid via PWM
@@ -10,7 +8,7 @@ int led2Value = 128;
 bool led1On = false;
 
 void reply(const String &message) {
-  BTserial.println(message);
+  // Eén uitvoerpad: de hardware-UART is rechtstreeks verbonden met de HC-08.
   Serial.println(message);
 }
 
@@ -20,17 +18,17 @@ void setup() {
   digitalWrite(led1Pin, LOW);
   analogWrite(led2Pin, led2Value);
 
+  // D0/D1 zijn hardware-Serial op de Nano en zijn hier gereserveerd voor de HC-08.
   Serial.begin(9600);
-  BTserial.begin(9600);
-  Serial.println("HC-08-ledregeling gereed.");
+  reply("HC-08-ledregeling gereed.");
 }
 
 void loop() {
-  if (!BTserial.available()) {
+  if (!Serial.available()) {
     return;
   }
 
-  String command = BTserial.readStringUntil('\n');
+  String command = Serial.readStringUntil('\n');
   command.trim();
 
   if (command.equalsIgnoreCase("ON")) {
